@@ -1,0 +1,196 @@
+<template>
+  <div class="mission-panel">
+
+    <div class="mission-header">
+        <span class="mission-tag" :class="{ boss: phase?.isBoss }">
+          {{ phase?.isBoss ? '⭐ FASE CHEFE' : `Missão ${phase?.world}.${phase?.phase}` }}
+        </span>
+        <h2 class="mission-title">{{ phase?.title }}</h2>
+      </div>
+
+      <div class="manager-speech">
+        <span class="manager-icon">👨‍💼</span>
+        <div class="speech-bubble">
+          <p v-for="(line, i) in phase?.managerDialog" :key="i">{{ line }}</p>
+        </div>
+      </div>
+
+      <div class="mission-desc">
+        <h3>Objetivo</h3>
+        <p>{{ phase?.missionDescription }}</p>
+      </div>
+
+      <div class="mission-actions">
+        <div class="hint-area">
+          <button class="btn-hint" @click="showHint = !showHint">
+            {{ showHint ? '🙈 Esconder dica' : '💡 Dica' }}
+          </button>
+          <Transition name="hint-fade">
+            <div v-if="showHint" class="hint-box">
+              <p>{{ phase?.hint }}</p>
+            </div>
+          </Transition>
+        </div>
+
+        <button class="btn-resumos" @click="emit('openResumos')">
+          📖 Resumos
+        </button>
+      </div>
+
+  </div>
+</template>
+
+<script setup>
+import { ref, watch } from 'vue'
+
+const props = defineProps({
+  phase: { type: Object, default: null },
+})
+const emit = defineEmits(['openResumos'])
+
+const showHint = ref(false)
+
+// Reseta dica ao trocar de fase
+watch(() => props.phase, () => { showHint.value = false })
+</script>
+
+<style scoped>
+.mission-panel {
+  background: #0d1117;
+  border: 2px solid #30363d;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* ── MISSÃO ── */
+.mission-header { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.mission-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #58a6ff;
+  text-transform: uppercase;
+}
+.mission-tag.boss { color: #f0883e; }
+
+.mission-title { font-size: 1.05rem; color: #e6edf3; margin: 0; }
+
+.manager-speech {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.manager-icon {
+  font-size: 1.8rem;
+  background: #161b22;
+  border: 2px solid #f0883e;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.speech-bubble {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  flex: 1;
+}
+
+.speech-bubble p {
+  color: #c9d1d9;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: 0.2rem 0;
+}
+.speech-bubble p:first-child { margin-top: 0; }
+.speech-bubble p:last-child { margin-bottom: 0; }
+
+.mission-desc {
+  background: #161b22;
+  border-left: 3px solid #58a6ff;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.mission-desc h3 {
+  font-size: 0.68rem;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.3rem 0;
+}
+
+.mission-desc p {
+  color: #c9d1d9;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mission-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.hint-area { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.btn-hint {
+  background: none;
+  border: 1px solid #30363d;
+  color: #8b949e;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: fit-content;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-hint:hover { color: #c9d1d9; border-color: #58a6ff; }
+
+.hint-box {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-left: 3px solid #d29922;
+  border-radius: 0 6px 6px 0;
+  padding: 0.55rem 0.85rem;
+}
+
+.hint-box p {
+  color: #d29922;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-resumos {
+  background: none;
+  border: 1px solid #30363d;
+  color: #8b949e;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: fit-content;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-resumos:hover { color: #f0883e; border-color: #f0883e; }
+
+.hint-fade-enter-active,
+.hint-fade-leave-active { transition: all 0.2s ease; }
+.hint-fade-enter-from,
+.hint-fade-leave-to { opacity: 0; transform: translateY(-4px); }
+</style>
