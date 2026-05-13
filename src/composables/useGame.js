@@ -4,6 +4,70 @@ import { useDatabase } from './useDatabase.js'
 
 const STORAGE_KEY = 'sql-quest-progress'
 
+// Estrutura do banco para sugestões de correção de erros
+const KNOWN_TABLES = ['produtos', 'funcionarios', 'fornecedores', 'movimentacoes']
+const KNOWN_COLUMNS = {
+  produtos: ['id', 'nome', 'categoria', 'preco', 'quantidade', 'validade', 'data_entrada', 'fornecedor_id'],
+  funcionarios: ['id', 'nome', 'cargo', 'categoria_responsavel'],
+  fornecedores: ['id', 'nome', 'contato'],
+  movimentacoes: ['id', 'fornecedor_id', 'produto_id', 'quantidade', 'data'],
+}
+const ALL_COLUMNS = [...new Set(Object.values(KNOWN_COLUMNS).flat())]
+
+function levenshtein(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i])
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+    }
+  }
+  return dp[a.length][b.length]
+}
+
+function findClosest(word, candidates) {
+  let best = null, bestDist = Infinity
+  for (const c of candidates) {
+    const d = levenshtein(word.toLowerCase(), c.toLowerCase())
+    if (d < bestDist) { bestDist = d; best = c }
+  }
+  return bestDist <= 3 ? best : null
+}
+
+function buildErrorMessage(rawError) {
+  // "no such table: X"
+  const tableMatch = rawError.match(/no such table:\s*(\w+)/i)
+  if (tableMatch) {
+    const wrong = tableMatch[1]
+    const suggestion = findClosest(wrong, KNOWN_TABLES)
+    const base = `Tabela "${wrong}" não existe.`
+    return suggestion ? `${base} Você quis dizer "${suggestion}"?` : base
+  }
+  // "table X has no column named Y"
+  const colMatch = rawError.match(/table\s+\w+\s+has no column named\s+(\w+)/i)
+  if (colMatch) {
+    const wrong = colMatch[1]
+    const suggestion = findClosest(wrong, ALL_COLUMNS)
+    const base = `Coluna "${wrong}" não existe.`
+    return suggestion ? `${base} Você quis dizer "${suggestion}"?` : base
+  }
+  // "no such column: X"
+  const col2Match = rawError.match(/no such column:\s*(\w+)/i)
+  if (col2Match) {
+    const wrong = col2Match[1]
+    const suggestion = findClosest(wrong, ALL_COLUMNS)
+    const base = `Coluna "${wrong}" não encontrada.`
+    return suggestion ? `${base} Você quis dizer "${suggestion}"?` : base
+  }
+  // Sintax errors: simplify the message
+  if (/syntax error/i.test(rawError)) {
+    return `Erro de sintaxe SQL. Verifique a estrutura do comando (palavras-chave, vírgulas, parênteses).`
+  }
+  return rawError
+}
+
 // Estado global singleton
 const currentWorld = ref(1)
 const currentPhaseNum = ref(1)
@@ -124,9 +188,9 @@ export function useGame() {
     }
 
     if (result.dangerousOperation) {
-      showDangerAlert.value = true
+      // Fora da fase de lição de perigo: mostra erro inline sem modal de tela cheia
       isSuccess.value = false
-      feedbackMessage.value = 'Cuidado! Operação sem WHERE detectada. A Profª Ana bloqueou antes que algo grave acontecesse.'
+      feedbackMessage.value = 'Operação bloqueada: faltou o WHERE! Sem a clausula WHERE, todos os registros seriam afetados. Adicione uma condição para especificar quais linhas modificar.'
       return
     }
 
@@ -137,7 +201,7 @@ export function useGame() {
       feedbackMessage.value = 'Correto! Query executada com sucesso.'
       unlockNext(currentWorld.value, currentPhaseNum.value)
     } else if (result.error) {
-      feedbackMessage.value = `Erro SQL: ${result.error}`
+      feedbackMessage.value = buildErrorMessage(result.error)
     } else {
       feedbackMessage.value = 'O resultado não é o esperado. Verifique sua query e tente novamente.'
     }

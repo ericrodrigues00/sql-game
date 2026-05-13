@@ -53,7 +53,7 @@ INSERT INTO produtos VALUES
   (7,  'Desinfetante 1L',     'Limpeza',   9.90,   12, '2028-08-20', '2025-01-06', 3),
   (8,  'Água Mineral 1,5L',   'Bebidas',   2.20,   0,  '2025-06-01', '2024-12-01', 4),
   (9,  'Refrigerante 2L',     'Bebidas',   9.50,   18, '2025-08-10', '2025-01-03', 4),
-  (10, 'Suco de Uva 1L',      'Bebidas',   14.90,  4,  '2025-11-30', '2025-01-07', 4),
+  (10, 'Suco de Uva 1L',      'Bebidas',   14.90,  4,  '2025-11-30', '2025-01-07', NULL),
   (11, 'Leite Integral 1L',   'Alimentos', 5.40,   22, '2024-12-15', '2024-12-15', 2),
   (12, 'Biscoito Cream 200g', 'Alimentos', 3.20,   0,  '2024-11-01', '2024-11-01', 1),
   (13, 'Amaciante 2L',        'Limpeza',   18.90,  9,  '2028-03-01', '2025-01-09', 3),
@@ -73,3 +73,47 @@ INSERT INTO movimentacoes VALUES
 
 // Estado inicial limpo do banco para resetar entre fases mutantes
 export const SEED_RESET_SQL = SCHEMA_SQL
+
+// Estrutura do banco para exibição no painel "Tabelas"
+export const SCHEMA_INFO = [
+  {
+    name: 'produtos',
+    columns: [
+      { name: 'id', type: 'INTEGER', note: 'chave primária' },
+      { name: 'nome', type: 'TEXT' },
+      { name: 'categoria', type: 'TEXT', note: 'Alimentos / Limpeza / Bebidas' },
+      { name: 'preco', type: 'REAL' },
+      { name: 'quantidade', type: 'INTEGER' },
+      { name: 'validade', type: 'TEXT', note: 'formato YYYY-MM-DD' },
+      { name: 'data_entrada', type: 'TEXT', note: 'formato YYYY-MM-DD' },
+      { name: 'fornecedor_id', type: 'INTEGER', note: 'ref. fornecedores.id' },
+    ],
+  },
+  {
+    name: 'funcionarios',
+    columns: [
+      { name: 'id', type: 'INTEGER', note: 'chave primária' },
+      { name: 'nome', type: 'TEXT' },
+      { name: 'cargo', type: 'TEXT', note: 'Repositor / Caixa / Supervisor' },
+      { name: 'categoria_responsavel', type: 'TEXT', note: 'pode ser NULL' },
+    ],
+  },
+  {
+    name: 'fornecedores',
+    columns: [
+      { name: 'id', type: 'INTEGER', note: 'chave primária' },
+      { name: 'nome', type: 'TEXT' },
+      { name: 'contato', type: 'TEXT' },
+    ],
+  },
+  {
+    name: 'movimentacoes',
+    columns: [
+      { name: 'id', type: 'INTEGER', note: 'chave primária' },
+      { name: 'fornecedor_id', type: 'INTEGER', note: 'ref. fornecedores.id' },
+      { name: 'produto_id', type: 'INTEGER', note: 'ref. produtos.id' },
+      { name: 'quantidade', type: 'INTEGER' },
+      { name: 'data', type: 'TEXT', note: 'formato YYYY-MM-DD' },
+    ],
+  },
+]

@@ -42,6 +42,10 @@ export function useDatabase() {
 
     const trimmed = sql.trim()
 
+    if (/^\s*(DROP|CREATE)\s+TABLE/i.test(trimmed)) {
+      return { columns: [], rows: [], error: 'Comando não permitido neste ambiente. DROP TABLE e CREATE TABLE estão bloqueados para proteger o banco de dados do jogo.' }
+    }
+
     if (/^DELETE\s+FROM\s+\w+\s*;?\s*$/i.test(trimmed)) {
       return { columns: [], rows: [], error: null, dangerousOperation: true, operationType: 'delete_without_where' }
     }

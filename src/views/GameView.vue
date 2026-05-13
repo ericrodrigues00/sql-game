@@ -1,5 +1,6 @@
 <template>
   <div class="game-layout">
+    <div v-if="debugMode" class="debug-banner">🛠 MODO DEBUG — todas as fases desbloqueadas</div>
     <PhaseHeader
       :phase="currentPhase"
       :worldData="currentWorldData"
@@ -25,6 +26,7 @@
           <MissionPanel
             v-if="currentPhase && gameStep !== 'lesson'"
             :phase="currentPhase"
+            :forceShowHint="externalShowHint"
             @openResumos="showReview = true"
           />
         </div>
@@ -61,7 +63,7 @@
         </button>
       </div>
 
-      <!-- Alerta de DELETE sem WHERE -->
+      <!-- Alerta de DELETE sem WHERE (apenas na fase danger_lesson 5.4) -->
       <Transition name="slide-up">
         <div v-if="showDangerAlert" class="danger-overlay">
           <div class="danger-card">
@@ -69,7 +71,7 @@
               <span class="danger-title">⚠️ ATENÇÃO — Profª Ana interrompeu!</span>
               <button @click="showDangerAlert = false">✕</button>
             </div>
-            <p>Você digitou <code>DELETE FROM produtos</code> <strong>sem WHERE</strong>.</p>
+            <p>Você digitou <code>{{ queryInput.trim() }}</code> <strong>sem WHERE</strong>.</p>
             <p>Se esse comando fosse executado, <strong>todos os registros seriam apagados permanentemente</strong>. Sem volta.</p>
             <p>No mundo real, isso pode destruir meses de dados em segundos.</p>
             <p class="danger-tip">Sempre use <code>WHERE</code> para especificar exatamente quais registros devem ser afetados.</p>
@@ -86,8 +88,8 @@
         :hasNext="!!getNextPhaseData()"
         @next="nextPhase"
         @retry="retryPhase"
-        @showHint="() => {}"
-        @finish="$router.push('/')"
+        @showHint="onShowHint"
+        @finish="$router.push('/victory')"
       />
     </template>
 
@@ -102,7 +104,7 @@
       v-if="showMap"
       :currentWorld="currentWorld"
       :currentPhase="currentPhaseNum"
-      :isPhaseUnlocked="isPhaseUnlocked"
+      :isPhaseUnlocked="debugMode ? () => true : isPhaseUnlocked"
       :getWorldPhases="getWorldPhases"
       :progress="progress"
       @close="showMap = false"
@@ -146,14 +148,21 @@ const {
 const showMap = ref(false)
 const showReview = ref(false)
 const mobileTab = ref('mission') // 'mission' | 'terminal'
+const externalShowHint = ref(false)
+const debugMode = ref(false)
 
 function onSubmit(sql) {
   submitQuery(sql)
 }
 
+function onShowHint() {
+  externalShowHint.value = !externalShowHint.value
+  mobileTab.value = 'mission'
+}
+
 function onSelectPhase({ world, phase }) {
   showMap.value = false
-  startPhase(world, phase)
+  startPhase(world, phase, { skipLesson: debugMode.value })
 }
 
 function getNextPhaseData() {
@@ -161,10 +170,11 @@ function getNextPhaseData() {
 }
 
 onMounted(() => {
+  debugMode.value = route.query.debug === '1'
   init()
   const w = parseInt(route.query.world) || 1
   const p = parseInt(route.query.phase) || 1
-  startPhase(w, p)
+  startPhase(w, p, { skipLesson: debugMode.value })
 })
 </script>
 
@@ -360,4 +370,15 @@ onMounted(() => {
 .slide-up-leave-active { transition: all 0.25s ease; }
 .slide-up-enter-from { opacity: 0; transform: translateY(10px); }
 .slide-up-leave-to { opacity: 0; transform: translateY(10px); }
+
+.debug-banner {
+  background: #2d1b00;
+  border-bottom: 1px solid #f0883e;
+  color: #f0883e;
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  padding: 0.25rem 1rem;
+  text-align: center;
+  flex-shrink: 0;
+}
 </style>

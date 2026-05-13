@@ -10,7 +10,8 @@ const bootLines = ref([])
 const lines = [
   'SQL_QUEST.EXE v1.0.0',
   'Inicializando banco de dados...',
-  'Tabelas carregadas: OK',
+  'Tabelas carregadas: produtos, funcionarios, fornecedores, movimentacoes',
+  'DICA: durante o jogo, clique em "Tabelas" no painel esquerdo para ver colunas e tipos.',
   'Bem-vindo, estagiário.',
 ]
 

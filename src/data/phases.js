@@ -793,9 +793,13 @@ export const PHASES = [
   // MUNDO 4
   {
     world: 4, phase: 1, title: 'Produto novo chegou', isBoss: false,
-    managerDialog: ['Chegou um produto que nunca tivemos aqui: Sal 1kg!', 'Cadastra ele no sistema: categoria Alimentos, preço 2.50, quantidade 30.'],
-    missionDescription: "Insira o produto 'Sal 1kg' na categoria 'Alimentos', preço 2.50, quantidade 30.",
-    hint: 'Use INSERT INTO com o nome da tabela, liste as colunas entre parênteses e os valores após VALUES.',
+    managerDialog: [
+      'Chegou um produto que nunca tivemos aqui: Sal 1kg!',
+      'Cadastra ele no sistema com os dados abaixo:',
+      'nome: \'Sal 1kg\' | categoria: \'Alimentos\' | preco: 2.50 | quantidade: 30',
+    ],
+    missionDescription: "Insira o produto 'Sal 1kg' na tabela produtos com: categoria='Alimentos', preco=2.50, quantidade=30. Os campos validade, data_entrada e fornecedor_id podem ser omitidos (NULL).",
+    hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES ('Sal 1kg', 'Alimentos', 2.50, 30)",
     resetOnEnter: true,
     validate(result, queryState) {
       if (result.error) return false
@@ -805,9 +809,13 @@ export const PHASES = [
   },
   {
     world: 4, phase: 2, title: 'Repondo o estoque', isBoss: false,
-    managerDialog: ['Chegou mais Óleo de Soja (produto id 3)! São 50 unidades a mais.', 'Atualiza a quantidade somando as 50 novas unidades.'],
-    missionDescription: 'Atualize o produto id=3 somando 50 à quantidade atual.',
-    hint: 'Use UPDATE com SET para somar ao valor atual (coluna = coluna + N). Use WHERE com o id certo.',
+    managerDialog: [
+      'Chegou mais Óleo de Soja! São 50 unidades a mais.',
+      'O produto está cadastrado com id=3 e atualmente tem 3 unidades.',
+      'Atualiza somando as 50 novas unidades à quantidade atual.',
+    ],
+    missionDescription: 'Atualize o produto id=3 (Óleo de Soja 900ml): some 50 à coluna quantidade. A quantidade atual é 3; o resultado deve ser 53.',
+    hint: 'UPDATE produtos SET quantidade = quantidade + 50 WHERE id = 3',
     resetOnEnter: true,
     validate(result, queryState) {
       if (result.error) return false
@@ -817,9 +825,13 @@ export const PHASES = [
   },
   {
     world: 4, phase: 3, title: 'Preço errado', isBoss: false,
-    managerDialog: ['Cometeram um erro! O Desinfetante 1L (id=7) foi cadastrado com preço errado.', 'O preço correto é R$ 12,90. Corrige aí!'],
-    missionDescription: 'Corrija o preço do produto id=7 para 12.90.',
-    hint: 'Use UPDATE com SET para definir o novo valor. Use WHERE com o id para identificar qual produto alterar.',
+    managerDialog: [
+      'Cometeram um erro! O Desinfetante 1L foi cadastrado com preço errado.',
+      'Dados do produto: id=7 | nome=\'Desinfetante 1L\'',
+      'Preço atual: 9.90 → Preço correto: 12.90',
+    ],
+    missionDescription: 'Corrija o preço do produto id=7 (Desinfetante 1L): atualize a coluna preco para 12.90.',
+    hint: 'UPDATE produtos SET preco = 12.90 WHERE id = 7',
     resetOnEnter: true,
     validate(result, queryState) {
       if (result.error) return false
@@ -829,9 +841,14 @@ export const PHASES = [
   },
   {
     world: 4, phase: 4, title: 'Lote da semana', isBoss: false,
-    managerDialog: ['Chegou o lote da semana! Três produtos novos:', '1) Vinagre 500ml — Alimentos — R$3,20 — 25 un', '2) Água Sanitária 1L — Limpeza — R$4,80 — 20 un', '3) Energético 250ml — Bebidas — R$7,50 — 35 un'],
-    missionDescription: 'Insira os três produtos novos no sistema.',
-    hint: 'Execute múltiplos INSERTs separados por ; ou use VALUES com múltiplos grupos entre parênteses separados por vírgula.',
+    managerDialog: [
+      'Chegou o lote da semana! Três produtos novos para cadastrar:',
+      '1) nome=\'Vinagre 500ml\'    | categoria=\'Alimentos\' | preco=3.20  | quantidade=25',
+      '2) nome=\'Água Sanitária 1L\' | categoria=\'Limpeza\'   | preco=4.80  | quantidade=20',
+      '3) nome=\'Energético 250ml\'  | categoria=\'Bebidas\'   | preco=7.50  | quantidade=35',
+    ],
+    missionDescription: 'Insira os três produtos acima na tabela produtos. Você pode usar três INSERTs separados por ; ou um único INSERT com múltiplos grupos de VALUES.',
+    hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES\n  ('Vinagre 500ml', 'Alimentos', 3.20, 25),\n  ('Água Sanitária 1L', 'Limpeza', 4.80, 20),\n  ('Energético 250ml', 'Bebidas', 7.50, 35)",
     resetOnEnter: true,
     validate(result, queryState) {
       if (result.error) return false
@@ -843,9 +860,14 @@ export const PHASES = [
   },
   {
     world: 4, phase: 5, title: 'Conferência pós-entrega', isBoss: true,
-    managerDialog: ['Conferência pós-entrega! Muita coisa aconteceu:', '1) Cadastrar: Molho de Tomate 300g — Alimentos — R$4,20 — 40 un', '2) Atualizar Arroz 5kg (id=1): chegaram mais 100 unidades', '3) Atualizar Feijão 1kg (id=2): chegaram mais 60 unidades'],
-    missionDescription: 'Insira 1 produto novo e atualize a quantidade de 2 produtos existentes.',
-    hint: 'Execute os comandos em sequência separados por ;: primeiro o INSERT, depois os dois UPDATEs com WHERE.',
+    managerDialog: [
+      'Conferência pós-entrega! Três operações para fazer:',
+      '1) INSERT: nome=\'Molho de Tomate 300g\' | categoria=\'Alimentos\' | preco=4.20 | quantidade=40',
+      '2) UPDATE id=1 (Arroz 5kg):   quantidade atual=48  → somar +100  (resultado: 148)',
+      '3) UPDATE id=2 (Feijão 1kg):  quantidade atual=30  → somar +60   (resultado: 90)',
+    ],
+    missionDescription: 'Execute três comandos separados por ;: um INSERT de produto novo e dois UPDATEs somando quantidade nos produtos id=1 e id=2.',
+    hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES ('Molho de Tomate 300g', 'Alimentos', 4.20, 40);\nUPDATE produtos SET quantidade = quantidade + 100 WHERE id = 1;\nUPDATE produtos SET quantidade = quantidade + 60 WHERE id = 2",
     resetOnEnter: true,
     validate(result, queryState) {
       if (result.error) return false
