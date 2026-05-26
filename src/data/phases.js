@@ -20,7 +20,7 @@ function colsMatch(resultCols, requiredCols) {
 const LESSONS = {
   1: [
     'SQL é a linguagem usada para conversar com bancos de dados relacionais.',
-    'O comando SELECT serve para CONSULTAR (visualizar) dados — ele nunca altera nada.',
+    'O comando SELECT serve para consultar (visualizar) dados. Ele nunca altera nada.',
     'A estrutura básica é:\nSELECT [colunas] FROM [tabela]',
     'O símbolo * significa "todas as colunas".',
     'Exemplo:\nSELECT * FROM clientes\nRetorna todas as colunas de todos os clientes.',
@@ -29,31 +29,31 @@ const LESSONS = {
   ],
   2: [
     'Liste colunas específicas em vez de * para trazer só o que precisa:\nSELECT nome, email FROM clientes',
-    'WHERE filtra linhas — só aparecem registros que satisfazem a condição:\nSELECT * FROM clientes WHERE cidade = \'São Paulo\'',
+    'WHERE filtra linhas. Só aparecem registros que satisfazem a condição:\nSELECT * FROM clientes WHERE cidade = \'São Paulo\'',
     'Texto entre aspas simples. Números sem aspas:\nWHERE nome = \'Ana\'\nWHERE idade = 30',
     'Operadores: = != < > <= >=',
     'Datas no formato AAAA-MM-DD, comparadas como texto:\nWHERE data < \'2025-01-01\'',
-    'AND: ambas as condições verdadeiras.\nOR: pelo menos uma verdadeira.',
+    'AND: ambas as condições precisam ser verdadeiras.\nOR: pelo menos uma precisa ser verdadeira.',
   ],
   3: [
     'ORDER BY define a ordem de exibição dos resultados.',
-    'ASC (crescente, padrão): menor → maior, A → Z, mais antigo → mais recente.',
-    'DESC (decrescente): maior → menor, Z → A, mais recente → mais antigo.',
+    'ASC (crescente, padrão): do menor para o maior, de A a Z, do mais antigo para o mais recente.',
+    'DESC (decrescente): do maior para o menor, de Z a A, do mais recente para o mais antigo.',
     'Exemplo:\nSELECT * FROM produtos ORDER BY preco DESC',
     'Múltiplos critérios separados por vírgula:\nORDER BY categoria ASC, preco ASC',
-    'Ordem dos clauses: SELECT → FROM → WHERE → ORDER BY',
+    'Ordem das cláusulas: SELECT, FROM, WHERE, ORDER BY.',
   ],
   4: [
     'INSERT INTO adiciona uma nova linha:\nINSERT INTO clientes (nome, cidade) VALUES (\'João\', \'Campinas\')',
     'Múltiplas linhas de uma vez:\nINSERT INTO clientes (nome) VALUES (\'Ana\'), (\'Carlos\')',
     'UPDATE modifica linhas existentes:\nUPDATE clientes SET cidade = \'SP\' WHERE id = 5',
-    'REGRA CRÍTICA: sempre use WHERE no UPDATE! Sem ele, todos os registros são alterados.',
+    'Use sempre WHERE no UPDATE. Sem ele, todos os registros da tabela mudam de uma vez.',
     'Calcule com o valor atual:\nUPDATE estoque SET qtd = qtd + 50 WHERE id = 3',
   ],
   5: [
-    'DELETE remove linhas permanentemente — sem desfazer.',
+    'DELETE remove linhas permanentemente. Não tem desfazer.',
     'Sintaxe: DELETE FROM tabela WHERE condição',
-    'REGRA DE OURO: SEMPRE use WHERE! Sem ele, você apaga a tabela inteira.',
+    'Use sempre WHERE. Sem ele, você apaga a tabela inteira de uma vez, sem confirmação.',
     'Verifique com SELECT antes: SELECT * FROM produtos WHERE id = 12\nDepois: DELETE FROM produtos WHERE id = 12',
     'OR no DELETE: DELETE FROM produtos WHERE validade < \'2025-01-01\' OR quantidade = 0',
   ],
@@ -66,8 +66,8 @@ const LESSONS = {
   ],
   7: [
     'JOIN cruza dados de tabelas relacionadas por uma coluna em comum.',
-    'INNER JOIN: só retorna linhas com correspondência nas duas tabelas:\nSELECT p.nome, f.nome FROM produtos p INNER JOIN fornecedores f ON p.fornecedor_id = f.id',
-    'LEFT JOIN: retorna TODOS da tabela da esquerda, NULL onde não há correspondência.',
+    'INNER JOIN: retorna só as linhas com correspondência nas duas tabelas:\nSELECT p.nome, f.nome FROM produtos p INNER JOIN fornecedores f ON p.fornecedor_id = f.id',
+    'LEFT JOIN: retorna todos da tabela da esquerda, com NULL onde não há correspondência.',
     'Encontrar "órfãos":\nLEFT JOIN ... WHERE tabela_b.id IS NULL',
     'JOINs encadeados:\nFROM pedidos p JOIN clientes c ON p.cliente_id = c.id JOIN produtos pr ON p.produto_id = pr.id',
   ],
@@ -82,7 +82,7 @@ const SLIDES = {
         'Você é um aluno da Fatec que acabou de conseguir um estágio no Mercado Pirapora. Parabéns!',
         'Sua função: ajudar a gerenciar o estoque usando um sistema de banco de dados.',
         'Mas antes de ir trabalhar, a Profª Ana vai te ensinar o que você precisa saber.',
-        'Neste primeiro mundo, você vai aprender a CONSULTAR dados — ou seja, a perguntar ao banco "o que você tem?".',
+        'Neste primeiro mundo você vai aprender a consultar dados, ou seja, a perguntar ao banco o que ele tem.',
       ],
     },
     {
@@ -93,15 +93,15 @@ const SLIDES = {
         'Enquanto uma planilha fica limitada a uma aba com algumas colunas, um banco de dados pode gerenciar milhões de registros com eficiência.',
         'Exemplos do dia a dia: o cadastro de clientes de uma loja, o controle de estoque de um mercado, o histórico de transações de um banco.',
       ],
-      tip: 'Praticamente todo sistema que você usa — aplicativos, sites, e-commerce — tem um banco de dados por trás.',
+      tip: 'Praticamente todo sistema que você usa, seja aplicativo, site ou e-commerce, tem um banco de dados por trás.',
     },
     {
       title: 'Tabelas: onde os dados ficam',
       text: [
         'Dentro de um banco de dados, os dados são organizados em TABELAS.',
         'Cada tabela tem um nome e guarda um tipo específico de informação.',
-        'Exemplo: num sistema de mercado, podemos ter:',
-        '→ Tabela "produtos": todos os produtos do estoque\n→ Tabela "funcionarios": as pessoas que trabalham aqui\n→ Tabela "fornecedores": as empresas que entregam mercadorias',
+        'Num sistema de mercado, por exemplo, você teria:',
+        '- "produtos": todos os itens do estoque\n- "funcionarios": as pessoas que trabalham aqui\n- "fornecedores": as empresas que entregam mercadorias',
         'Um banco de dados pode ter dezenas ou centenas de tabelas diferentes.',
       ],
       tip: 'É como ter várias planilhas em uma pasta, cada uma com um assunto diferente.',
@@ -109,9 +109,9 @@ const SLIDES = {
     {
       title: 'Linhas e Colunas',
       text: [
-        'Dentro de cada tabela, os dados são organizados em LINHAS e COLUNAS — exatamente como uma planilha.',
-        'COLUNA = um tipo de informação. Exemplos: nome, preço, quantidade, validade.',
-        'LINHA = um registro completo. Exemplo: todos os dados de um produto específico.',
+        'Dentro de cada tabela, os dados são organizados em linhas e colunas, exatamente como numa planilha.',
+        'Cada coluna guarda um tipo de informação: nome, preço, quantidade, validade.',
+        'Cada linha é um registro completo, como todos os dados de um produto específico.',
         'Cada cruzamento de linha + coluna guarda um único valor.',
       ],
       code: 'id  | nome          | categoria  | preco | quantidade\n----+---------------+------------+-------+-----------\n1   | Arroz 5kg     | Alimentos  | 22.90 | 48\n2   | Detergente    | Limpeza    | 3.50  | 25\n3   | Refrigerante  | Bebidas    | 9.50  | 18',
@@ -133,8 +133,8 @@ const SLIDES = {
       text: [
         'SQL significa Structured Query Language — Linguagem de Consulta Estruturada.',
         'É a linguagem padrão usada para se comunicar com bancos de dados relacionais.',
-        'Com SQL você pode fazer 4 operações fundamentais:',
-        '→ SELECT: consultar (ler) dados\n→ INSERT: inserir novos dados\n→ UPDATE: modificar dados existentes\n→ DELETE: remover dados',
+        'Os quatro comandos fundamentais são:',
+        '- SELECT: consultar (ler) dados\n- INSERT: inserir novos dados\n- UPDATE: modificar dados existentes\n- DELETE: remover dados',
         'Neste jogo você vai aprender todas elas na prática!',
       ],
       tip: 'SQL é uma das linguagens mais usadas no mercado de trabalho. Aprender SQL abre portas em tecnologia, análise de dados, finanças e muito mais.',
@@ -142,7 +142,7 @@ const SLIDES = {
     {
       title: 'O comando SELECT',
       text: [
-        'SELECT é o comando para CONSULTAR dados — ele apenas lê, nunca altera nada.',
+        'SELECT é o comando para consultar dados. Ele apenas lê, nunca altera nada.',
         'É o comando mais usado no SQL. A estrutura básica é:',
         'O asterisco (*) é um atalho que significa "todas as colunas".',
         'Exemplo: se tivéssemos uma tabela de clientes, poderíamos ver todos os dados assim:',
@@ -155,7 +155,7 @@ const SLIDES = {
       text: [
         'O mesmo comando SELECT funciona para qualquer tabela — basta trocar o nome.',
         'No banco do mercado, você tem acesso a estas tabelas:',
-        '→ produtos\n→ funcionarios\n→ fornecedores\n→ movimentacoes',
+        'produtos, funcionarios, fornecedores e movimentacoes.',
         'Experimente na sua cabeça: o que cada SELECT abaixo traria?',
       ],
       code: 'SELECT * FROM funcionarios\n-- Traz todos os funcionários\n\nSELECT * FROM fornecedores\n-- Traz todos os fornecedores',
@@ -208,8 +208,8 @@ const SLIDES = {
       title: 'Comparando texto',
       text: [
         'Para comparar valores de texto no WHERE, use aspas simples ao redor do valor.',
-        '= (igual): WHERE categoria = \'Limpeza\' — só registros onde categoria é exatamente "Limpeza"',
-        '!= (diferente): WHERE status != \'cancelado\' — registros onde status NÃO é "cancelado"',
+        '= (igual): WHERE categoria = \'Limpeza\' (só registros onde categoria é exatamente "Limpeza")',
+        '!= (diferente): WHERE status != \'cancelado\' (registros onde status não é "cancelado")',
         'Atenção: o SQLite diferencia maiúsculas de minúsculas. \'limpeza\' ≠ \'Limpeza\'!',
       ],
       code: 'SELECT * FROM produtos WHERE categoria = \'Limpeza\'\n\nSELECT * FROM pedidos WHERE status != \'cancelado\'',
@@ -231,7 +231,7 @@ const SLIDES = {
       text: [
         'Datas no SQLite são guardadas como texto no formato AAAA-MM-DD (ano-mês-dia).',
         'Esse formato é inteligente: a ordem alfabética coincide com a ordem cronológica.',
-        'Exemplo: \'2025-12-31\' vem depois de \'2025-01-01\' — tanto alfabeticamente quanto cronologicamente.',
+        'Exemplo: \'2025-12-31\' vem depois de \'2025-01-01\', tanto alfabeticamente quanto cronologicamente.',
         'Por isso, você pode usar os mesmos operadores < > = com datas!',
       ],
       code: 'SELECT * FROM produtos WHERE validade < \'2025-01-01\'\n-- Produtos com validade ANTES de 01/01/2025\n-- (ou seja, vencidos antes dessa data)',
@@ -274,7 +274,7 @@ const SLIDES = {
       title: 'ORDER BY básico',
       text: [
         'ORDER BY define por qual coluna ordenar o resultado.',
-        'Fica sempre NO FINAL do SELECT, depois do FROM (e do WHERE, se houver).',
+        'Fica sempre no final do SELECT, depois do FROM (e do WHERE, se houver).',
         'Você escreve: ORDER BY nome_da_coluna',
         'Por padrão, a ordenação é crescente (do menor para o maior).',
       ],
@@ -295,9 +295,9 @@ const SLIDES = {
       title: 'Ordenando diferentes tipos de dado',
       text: [
         'ORDER BY funciona com qualquer tipo de coluna:',
-        'NÚMEROS: ORDER BY preco ASC → do mais barato ao mais caro',
-        'TEXTO: ORDER BY nome ASC → ordem alfabética A→Z',
-        'DATAS: ORDER BY data_entrada DESC → as entradas mais recentes primeiro',
+        'Números: ORDER BY preco ASC, do mais barato ao mais caro.',
+        'Texto: ORDER BY nome ASC, em ordem alfabética de A a Z.',
+        'Datas: ORDER BY data_entrada DESC, as entradas mais recentes primeiro.',
         'O banco sabe automaticamente como ordenar cada tipo.',
       ],
       code: 'SELECT * FROM produtos ORDER BY nome ASC\n-- Amaciante, Arroz, Água, Biscoito...\n\nSELECT * FROM produtos ORDER BY data_entrada DESC\n-- Produto mais recente primeiro',
@@ -305,9 +305,9 @@ const SLIDES = {
     {
       title: 'Múltiplos critérios de ordenação',
       text: [
-        'Você pode ordenar por mais de uma coluna — separe-as por vírgula.',
+        'Você pode ordenar por mais de uma coluna: separe-as por vírgula.',
         'O banco usa o primeiro critério. Se houver empate, usa o segundo como desempate.',
-        'Exemplo: ordenar por categoria (A→Z), e dentro de cada categoria, por preço (menor→maior).',
+        'Exemplo: ordenar por categoria de A a Z e, dentro de cada categoria, por preço do menor para o maior.',
         'Todos os produtos de "Alimentos" aparecem juntos, ordenados por preço. Depois "Bebidas", etc.',
       ],
       code: 'SELECT * FROM produtos\nORDER BY categoria ASC, preco ASC\n\n-- Alimentos: R$4, R$8, R$22...\n-- Bebidas: R$2, R$9, R$14...\n-- Limpeza: R$3, R$9, R$18...',
@@ -330,12 +330,12 @@ const SLIDES = {
       title: 'De leitor a escritor',
       text: [
         'Até agora você só leu dados com SELECT. Agora a coisa fica mais séria!',
-        'No Mundo 4 você vai MODIFICAR o banco de dados de verdade.',
+        'No Mundo 4 você vai modificar o banco de dados de verdade.',
         'INSERT: adiciona novos registros a uma tabela.',
         'UPDATE: modifica registros que já existem.',
-        'Esses comandos alteram os dados permanentemente — não há desfazer automático!',
+        'Esses comandos alteram os dados permanentemente. Não há desfazer automático.',
       ],
-      warning: 'Com grande poder vem grande responsabilidade. Sempre revise seu comando antes de executar.',
+      warning: 'Esses comandos mexem no banco de verdade. Revise tudo antes de executar.',
     },
     {
       title: 'INSERT INTO — adicionando dados',
@@ -361,7 +361,7 @@ const SLIDES = {
       title: 'Inserindo múltiplos registros',
       text: [
         'Para inserir vários registros de uma vez, separe os grupos de VALUES por vírgula.',
-        'Ou execute INSERTs separados por ponto e vírgula — o resultado é o mesmo.',
+        'Ou execute INSERTs separados por ponto e vírgula, o resultado é o mesmo.',
         'A primeira opção é mais eficiente para muitos registros.',
       ],
       code: '-- Opção 1: um INSERT com múltiplos VALUES\nINSERT INTO clientes (nome, cidade)\nVALUES (\'Ana\', \'SP\'), (\'Carlos\', \'RJ\'), (\'Pedro\', \'MG\')\n\n-- Opção 2: INSERTs separados\nINSERT INTO clientes (nome, cidade) VALUES (\'Ana\', \'SP\');\nINSERT INTO clientes (nome, cidade) VALUES (\'Carlos\', \'RJ\')',
@@ -372,15 +372,15 @@ const SLIDES = {
         'UPDATE modifica linhas que JÁ EXISTEM na tabela.',
         'A estrutura é: UPDATE tabela SET coluna = novo_valor WHERE condição',
         'SET define qual coluna alterar e qual será o novo valor.',
-        'WHERE define QUAIS linhas serão alteradas.',
+        'WHERE define quais linhas serão alteradas.',
       ],
       code: 'UPDATE clientes SET cidade = \'São Paulo\' WHERE id = 5\n\n-- Só o cliente com id=5 é alterado\n-- Os outros clientes não são tocados',
     },
     {
       title: 'A regra mais importante do UPDATE',
       text: [
-        'SEMPRE use WHERE no UPDATE. Sempre. Sem exceção.',
-        'Sem WHERE, o UPDATE altera TODOS os registros da tabela de uma vez.',
+        'Use sempre WHERE no UPDATE. Sempre, sem exceção.',
+        'Sem WHERE, o UPDATE altera todos os registros da tabela de uma vez.',
         'Exemplo do desastre:',
       ],
       code: '-- ✓ CORRETO: altera só o produto id=3\nUPDATE produtos SET preco = 5.00 WHERE id = 3\n\n-- ✗ ERRADO: altera o preço de TODOS os produtos!\nUPDATE produtos SET preco = 5.00',
@@ -423,7 +423,7 @@ const SLIDES = {
       text: [
         'A diferença entre DELETE com e sem WHERE é catastrófica.',
         'Com WHERE: remove só os registros que satisfazem a condição.',
-        'Sem WHERE: remove TODOS os registros da tabela de uma vez.',
+        'Sem WHERE: remove todos os registros da tabela de uma vez.',
         'Imagine apagar 10 anos de histórico de vendas por esquecer o WHERE...',
       ],
       code: '-- ✓ SEGURO: remove só produtos vencidos\nDELETE FROM produtos WHERE validade < \'2025-01-01\'\n\n-- ✗ DESASTRE: apaga TODOS os produtos!\nDELETE FROM produtos',
@@ -431,12 +431,9 @@ const SLIDES = {
     {
       title: 'O que acontece sem WHERE na vida real',
       text: [
-        'Em sistemas reais, um DELETE sem WHERE pode:',
-        '→ Derrubar o site/app imediatamente (sem dados para exibir)',
-        '→ Gerar prejuízo financeiro enorme (dados de clientes, pedidos, pagamentos perdidos)',
-        '→ Exigir horas de restauração de backup — se houver um backup recente',
-        '→ Ser irreversível se o backup estiver desatualizado',
-        'Por isso, empresas sérias têm políticas rígidas sobre o uso de DELETE.',
+        'No pior cenário: o site cai na hora por falta de dados para exibir. A empresa perde histórico de pedidos, clientes e pagamentos. A restauração pode levar horas, se tiver um backup recente.',
+        'Caso não tenha backup atualizado, o estrago pode ser irreversível.',
+        'Por isso empresas sérias têm políticas rígidas sobre o uso do DELETE.',
       ],
       tip: 'Dica profissional: antes de qualquer DELETE, execute um SELECT com o mesmo WHERE para confirmar exatamente o que será removido.',
     },
@@ -453,12 +450,12 @@ const SLIDES = {
       title: 'DELETE com OR — múltiplas condições',
       text: [
         'Assim como no SELECT e UPDATE, você pode combinar condições com AND e OR no DELETE.',
-        'OR: remove o registro se QUALQUER UMA das condições for verdadeira.',
-        'AND: remove o registro só se TODAS as condições forem verdadeiras.',
+        'OR: remove o registro se qualquer uma das condições for verdadeira.',
+        'AND: remove o registro só se todas as condições forem verdadeiras.',
         'Exemplo: remover produtos vencidos OU com estoque zero:',
       ],
       code: 'DELETE FROM produtos\nWHERE validade < \'2025-01-01\' OR quantidade = 0\n\n-- Remove produtos vencidos\n-- E TAMBÉM remove produtos sem estoque\n-- (qualquer um dos dois critérios já basta)',
-      tip: 'Pronto! Agora você sabe tudo sobre DELETE. Use com responsabilidade!',
+      tip: 'Agora você sabe o que precisa sobre DELETE. Use com cuidado.',
     },
   ],
 
@@ -467,7 +464,7 @@ const SLIDES = {
       title: 'Do detalhe ao panorama',
       text: [
         'Até agora você trabalhava com registros individuais: este produto, aquele cliente.',
-        'Mas às vezes o gerente não quer ver produto por produto — ele quer o RESUMO.',
+        'Mas às vezes o gerente não quer ver produto por produto. Ele quer o resumo.',
         '"Quantos produtos temos no total?" "Quanto vale o estoque inteiro?" "Qual categoria tem o maior estoque?"',
         'Funções de agregação respondem essas perguntas com uma única query.',
       ],
@@ -508,7 +505,7 @@ const SLIDES = {
         'GROUP BY agrupa os registros pelo valor de uma coluna e aplica a agregação dentro de cada grupo.',
       ],
       code: 'SELECT categoria, COUNT(*) FROM produtos\nGROUP BY categoria\n\n-- Resultado:\n-- Alimentos  | 6\n-- Bebidas    | 4\n-- Limpeza    | 5',
-      tip: 'Regra importante: toda coluna no SELECT que não é uma função de agregação DEVE estar no GROUP BY.',
+      tip: 'Atenção: toda coluna que você listar no SELECT e não for uma função de agregação precisa estar no GROUP BY também.',
     },
     {
       title: 'GROUP BY com ORDER BY',
@@ -522,13 +519,13 @@ const SLIDES = {
     {
       title: 'HAVING — filtrando grupos',
       text: [
-        'WHERE filtra LINHAS antes de agrupar.',
-        'HAVING filtra GRUPOS depois de agrupar.',
+        'WHERE filtra linhas antes de agrupar.',
+        'HAVING filtra grupos depois de agrupar.',
         'Você não pode usar WHERE com funções de agregação — use HAVING para isso.',
         'Exemplo: mostrar só as categorias com estoque total abaixo de 20:',
       ],
       code: '-- ✗ ERRADO: WHERE não aceita funções de agregação\nSELECT categoria, SUM(quantidade) FROM produtos\nWHERE SUM(quantidade) < 20 GROUP BY categoria\n\n-- ✓ CORRETO: use HAVING\nSELECT categoria, SUM(quantidade) FROM produtos\nGROUP BY categoria HAVING SUM(quantidade) < 20',
-      warning: 'HAVING vem DEPOIS do GROUP BY na query. Essa ordem é obrigatória.',
+      warning: 'HAVING vem depois do GROUP BY na query. Essa ordem é obrigatória.',
     },
   ],
 
@@ -545,9 +542,9 @@ const SLIDES = {
     {
       title: 'Relacionamentos entre tabelas',
       text: [
-        'As tabelas se conectam através de CHAVES (keys).',
-        'Chave Primária (Primary Key): identifica unicamente cada linha. Geralmente é o campo "id".',
-        'Chave Estrangeira (Foreign Key): campo em uma tabela que referencia o id de outra tabela.',
+        'As tabelas se conectam através de chaves.',
+        'Chave primária (Primary Key): identifica unicamente cada linha, geralmente o campo "id".',
+        'Chave estrangeira (Foreign Key): campo em uma tabela que referencia o id de outra tabela.',
         'Na tabela de produtos, o campo "fornecedor_id" é uma chave estrangeira que aponta para o "id" da tabela de fornecedores.',
       ],
       code: '-- Tabela produtos:\n-- id | nome        | fornecedor_id\n--  1 | Arroz 5kg   | 2   ← aponta para fornecedor id=2\n\n-- Tabela fornecedores:\n-- id | nome\n--  2 | Alimentos Sul Ltda',
@@ -556,9 +553,9 @@ const SLIDES = {
     {
       title: 'INNER JOIN — a interseção',
       text: [
-        'INNER JOIN retorna apenas as linhas que têm CORRESPONDÊNCIA nas DUAS tabelas.',
-        'Se um produto não tem fornecedor_id válido, ele NÃO aparece no resultado.',
-        'Se um fornecedor não fornece nenhum produto, ele NÃO aparece no resultado.',
+        'INNER JOIN retorna apenas as linhas que têm correspondência nas duas tabelas.',
+        'Se um produto não tem fornecedor_id válido, ele não aparece no resultado.',
+        'Se um fornecedor não fornece nenhum produto, ele também não aparece.',
         'Use aliases (apelidos curtos) para referenciar cada tabela: FROM produtos p significa "p = produtos".',
       ],
       code: 'SELECT p.nome, f.nome AS fornecedor\nFROM produtos p\nINNER JOIN fornecedores f ON p.fornecedor_id = f.id\n\n-- O ON define a ligação:\n-- "junte onde o fornecedor_id de produtos\n--  for igual ao id de fornecedores"',
@@ -566,7 +563,7 @@ const SLIDES = {
     {
       title: 'Entendendo o ON',
       text: [
-        'O ON é o coração do JOIN — define COMO as tabelas se conectam.',
+        'O ON é o coração do JOIN: define como as tabelas se conectam.',
         'ON tabela_a.coluna = tabela_b.coluna',
         'Você está dizendo: "conecte as linhas onde esses dois valores são iguais".',
         'A coluna da esquerda é da primeira tabela, a da direita é da segunda.',
@@ -576,7 +573,7 @@ const SLIDES = {
     {
       title: 'LEFT JOIN — todos da esquerda',
       text: [
-        'LEFT JOIN retorna TODOS os registros da tabela da ESQUERDA (a do FROM).',
+        'LEFT JOIN retorna todos os registros da tabela da esquerda (a do FROM).',
         'Mesmo se não houver correspondência na tabela da direita, a linha aparece.',
         'Onde não há correspondência, as colunas da tabela direita ficam NULL.',
         'Útil quando você quer ver todos os registros, mesmo os "sem par".',
@@ -602,7 +599,7 @@ const SLIDES = {
         'Exemplo: total entregue por cada fornecedor, cruzando três tabelas:',
       ],
       code: 'SELECT f.nome, SUM(m.quantidade) AS total\nFROM fornecedores f\nJOIN movimentacoes m ON f.id = m.fornecedor_id\nGROUP BY f.nome\n\n-- Para 3 tabelas, adicione mais um JOIN:\nFROM produtos p\nJOIN fornecedores f ON p.fornecedor_id = f.id\nJOIN movimentacoes m ON p.id = m.produto_id',
-      tip: 'Você chegou ao último mundo! O Sr. Moreira tem os maiores desafios esperando por você.',
+      tip: 'Chegou ao último mundo. O Sr. Moreira reservou os maiores desafios pra esse momento.',
     },
   ],
 }
@@ -622,7 +619,7 @@ export const PHASES = [
   // MUNDO 1
   {
     world: 1, phase: 1, title: 'O que tem no estoque?', isBoss: false,
-    managerDialog: ['Ei, novo! Sou o Sr. Moreira, gerente aqui do Mercado Pirapora.', 'Antes de qualquer coisa, preciso saber o que temos cadastrado.', 'Me mostra TODOS os produtos do estoque.'],
+    managerDialog: ['Ei, novo! Sou o Sr. Moreira, gerente aqui do Mercado Pirapora.', 'Antes de qualquer coisa, preciso saber o que temos cadastrado.', 'Me mostra todos os produtos do estoque.'],
     missionDescription: 'Veja todos os produtos cadastrados no sistema de estoque.',
     hint: 'Use SELECT com o símbolo * para trazer todas as colunas. Pense em qual tabela guarda os produtos.',
     resetOnEnter: false,
@@ -656,7 +653,7 @@ export const PHASES = [
   },
   {
     world: 1, phase: 4, title: 'Inventário completo', isBoss: true,
-    managerDialog: ['Antes do balanço mensal, preciso de um panorama completo.', 'Quero ver produtos, funcionários e fornecedores — tudo de uma vez!'],
+    managerDialog: ['Antes do balanço mensal, preciso de um panorama completo.', 'Quero ver produtos, funcionários e fornecedores, tudo de uma vez.'],
     missionDescription: 'Execute SELECT * nas três tabelas: produtos, funcionarios e fornecedores (em sequência, separadas por ;).',
     hint: 'Execute um SELECT * para cada tabela, separando os comandos com ponto e vírgula (;).',
     resetOnEnter: false,
@@ -670,7 +667,7 @@ export const PHASES = [
   // MUNDO 2
   {
     world: 2, phase: 1, title: 'Só o nome e o preço', isBoss: false,
-    managerDialog: ['Preciso de uma lista simples para colocar na vitrine.', 'Só o nome do produto e o preço — nada mais.'],
+    managerDialog: ['Preciso de uma lista simples para colocar na vitrine.', 'Só o nome do produto e o preço, nada mais.'],
     missionDescription: 'Mostre apenas o nome e o preço de todos os produtos.',
     hint: 'Liste as colunas que quer ver separadas por vírgula, sem usar *.',
     resetOnEnter: false,
@@ -795,8 +792,7 @@ export const PHASES = [
     world: 4, phase: 1, title: 'Produto novo chegou', isBoss: false,
     managerDialog: [
       'Chegou um produto que nunca tivemos aqui: Sal 1kg!',
-      'Cadastra ele no sistema com os dados abaixo:',
-      'nome: \'Sal 1kg\' | categoria: \'Alimentos\' | preco: 2.50 | quantidade: 30',
+      'Cadastra ele no sistema: nome Sal 1kg, categoria Alimentos, preço 2.50, quantidade 30.',
     ],
     missionDescription: "Insira o produto 'Sal 1kg' na tabela produtos com: categoria='Alimentos', preco=2.50, quantidade=30. Os campos validade, data_entrada e fornecedor_id podem ser omitidos (NULL).",
     hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES ('Sal 1kg', 'Alimentos', 2.50, 30)",
@@ -826,9 +822,8 @@ export const PHASES = [
   {
     world: 4, phase: 3, title: 'Preço errado', isBoss: false,
     managerDialog: [
-      'Cometeram um erro! O Desinfetante 1L foi cadastrado com preço errado.',
-      'Dados do produto: id=7 | nome=\'Desinfetante 1L\'',
-      'Preço atual: 9.90 → Preço correto: 12.90',
+      'Cometeram um erro! O Desinfetante 1L (id=7) foi cadastrado com preço errado.',
+      'O preço correto é 12.90. Corrige lá.',
     ],
     missionDescription: 'Corrija o preço do produto id=7 (Desinfetante 1L): atualize a coluna preco para 12.90.',
     hint: 'UPDATE produtos SET preco = 12.90 WHERE id = 7',
@@ -842,10 +837,8 @@ export const PHASES = [
   {
     world: 4, phase: 4, title: 'Lote da semana', isBoss: false,
     managerDialog: [
-      'Chegou o lote da semana! Três produtos novos para cadastrar:',
-      '1) nome=\'Vinagre 500ml\'    | categoria=\'Alimentos\' | preco=3.20  | quantidade=25',
-      '2) nome=\'Água Sanitária 1L\' | categoria=\'Limpeza\'   | preco=4.80  | quantidade=20',
-      '3) nome=\'Energético 250ml\'  | categoria=\'Bebidas\'   | preco=7.50  | quantidade=35',
+      'Chegou o lote da semana! Três produtos para cadastrar:',
+      'Vinagre 500ml (Alimentos, R$3.20, 25 un), Água Sanitária 1L (Limpeza, R$4.80, 20 un) e Energético 250ml (Bebidas, R$7.50, 35 un).',
     ],
     missionDescription: 'Insira os três produtos acima na tabela produtos. Você pode usar três INSERTs separados por ; ou um único INSERT com múltiplos grupos de VALUES.',
     hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES\n  ('Vinagre 500ml', 'Alimentos', 3.20, 25),\n  ('Água Sanitária 1L', 'Limpeza', 4.80, 20),\n  ('Energético 250ml', 'Bebidas', 7.50, 35)",
@@ -861,10 +854,9 @@ export const PHASES = [
   {
     world: 4, phase: 5, title: 'Conferência pós-entrega', isBoss: true,
     managerDialog: [
-      'Conferência pós-entrega! Três operações para fazer:',
-      '1) INSERT: nome=\'Molho de Tomate 300g\' | categoria=\'Alimentos\' | preco=4.20 | quantidade=40',
-      '2) UPDATE id=1 (Arroz 5kg):   quantidade atual=48  → somar +100  (resultado: 148)',
-      '3) UPDATE id=2 (Feijão 1kg):  quantidade atual=30  → somar +60   (resultado: 90)',
+      'Conferência pós-entrega! Três operações:',
+      'Cadastra o Molho de Tomate 300g (Alimentos, R$4.20, 40 un).',
+      'Arroz 5kg (id=1): chegaram mais 100 unidades. Feijão 1kg (id=2): chegaram mais 60.',
     ],
     missionDescription: 'Execute três comandos separados por ;: um INSERT de produto novo e dois UPDATEs somando quantidade nos produtos id=1 e id=2.',
     hint: "INSERT INTO produtos (nome, categoria, preco, quantidade) VALUES ('Molho de Tomate 300g', 'Alimentos', 4.20, 40);\nUPDATE produtos SET quantidade = quantidade + 100 WHERE id = 1;\nUPDATE produtos SET quantidade = quantidade + 60 WHERE id = 2",
@@ -917,7 +909,7 @@ export const PHASES = [
   },
   {
     world: 5, phase: 4, title: 'E se esquecer o WHERE?', isBoss: false, special: 'danger_lesson',
-    managerDialog: ['Ei, alguém me disse que dá pra limpar a tabela de vez...', 'Tenta rodar DELETE FROM produtos sem nenhuma condição. Só pra ver.', '(A Profª Ana tá olhando. Confia nela.)'],
+    managerDialog: ['Ei, alguém me disse que dá pra limpar a tabela de vez...', 'Tenta rodar DELETE FROM produtos sem nenhuma condição. Só pra ver.', 'A Profª Ana pediu pra você tentar isso. Vê o que acontece.'],
     missionDescription: 'Tente executar DELETE FROM produtos sem WHERE e veja o que acontece.',
     hint: 'Digite: DELETE FROM produtos (sem nenhuma condição WHERE) e execute.',
     resetOnEnter: true,
@@ -1053,7 +1045,7 @@ export const PHASES = [
   },
   {
     world: 7, phase: 5, title: 'Auditoria final do mercado', isBoss: true,
-    managerDialog: ['Inventário anual! Preciso do relatório mais completo que já fizemos.', 'Para cada produto: nome, fornecedor e total entregue nas movimentações.', 'É o relatório final. Você chegou até aqui — sei que consegue!'],
+    managerDialog: ['Inventário anual! Preciso do relatório mais completo que já fizemos.', 'Para cada produto: nome, fornecedor e total entregue nas movimentações.', 'É o maior relatório que fizemos aqui. Sei que você dá conta.'],
     missionDescription: 'Relatório: nome do produto, nome do fornecedor e total de unidades entregues (3 tabelas com GROUP BY).',
     hint: 'Encadeie dois JOINs: produtos → fornecedores → movimentações. Agrupe por produto e fornecedor.',
     resetOnEnter: false,

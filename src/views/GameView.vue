@@ -68,14 +68,14 @@
         <div v-if="showDangerAlert" class="danger-overlay">
           <div class="danger-card">
             <div class="danger-header">
-              <span class="danger-title">⚠️ ATENÇÃO — Profª Ana interrompeu!</span>
+              <span class="danger-title">⚠️ Atenção: a Profª Ana interrompeu!</span>
               <button @click="showDangerAlert = false">✕</button>
             </div>
             <p>Você digitou <code>{{ queryInput.trim() }}</code> <strong>sem WHERE</strong>.</p>
             <p>Se esse comando fosse executado, <strong>todos os registros seriam apagados permanentemente</strong>. Sem volta.</p>
             <p>No mundo real, isso pode destruir meses de dados em segundos.</p>
             <p class="danger-tip">Sempre use <code>WHERE</code> para especificar exatamente quais registros devem ser afetados.</p>
-            <button class="btn-understand" @click="showDangerAlert = false">Entendi! Vou usar WHERE →</button>
+            <button class="btn-understand" @click="showDangerAlert = false">Entendi, vou usar WHERE</button>
           </div>
         </div>
       </Transition>
@@ -157,7 +157,6 @@ function onSubmit(sql) {
 
 function onShowHint() {
   externalShowHint.value = !externalShowHint.value
-  mobileTab.value = 'mission'
 }
 
 function onSelectPhase({ world, phase }) {

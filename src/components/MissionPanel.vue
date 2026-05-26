@@ -8,14 +8,6 @@
         <h2 class="mission-title">{{ phase?.title }}</h2>
       </div>
 
-      <!-- Abas: Missão | Tabelas -->
-      <div class="panel-tabs">
-        <button class="panel-tab" :class="{ active: activeTab === 'mission' }" @click="activeTab = 'mission'">Missão</button>
-        <button class="panel-tab" :class="{ active: activeTab === 'tables' }" @click="activeTab = 'tables'">Tabelas</button>
-      </div>
-
-      <!-- Aba Missão -->
-      <template v-if="activeTab === 'mission'">
         <div class="manager-speech">
           <span class="manager-icon">👨‍💼</span>
           <div class="speech-bubble">
@@ -44,10 +36,10 @@
             📖 Resumos
           </button>
         </div>
-      </template>
 
-      <!-- Aba Tabelas -->
-      <div v-else class="tables-tab">
+      <div class="section-divider"><span>Tabelas do banco</span></div>
+
+      <div class="tables-section">
         <p class="tables-intro">Consulte a estrutura do banco sempre que precisar lembrar nomes de colunas ou tabelas.</p>
         <div v-for="table in SCHEMA_INFO" :key="table.name" class="table-card">
           <button class="table-card-header" @click="toggleTable(table.name)">
@@ -78,19 +70,16 @@ const props = defineProps({
 const emit = defineEmits(['openResumos'])
 
 const showHint = ref(false)
-const activeTab = ref('mission')
 const openTables = ref(['produtos'])
 
-// Reseta dica e aba ao trocar de fase
+// Reseta dica ao trocar de fase
 watch(() => props.phase, () => {
   showHint.value = false
-  activeTab.value = 'mission'
 })
 
 // Abre dica quando acionado externamente (botão "Ver dica" no FeedbackPanel)
 watch(() => props.forceShowHint, (val) => {
   if (val) {
-    activeTab.value = 'mission'
     showHint.value = true
   }
 })
@@ -242,41 +231,29 @@ function toggleTable(name) {
 .hint-fade-enter-from,
 .hint-fade-leave-to { opacity: 0; transform: translateY(-4px); }
 
-/* ── Abas ── */
-.panel-tabs {
+/* ── Separador de seção ── */
+.section-divider {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid #30363d;
-  padding-bottom: 0.5rem;
-  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: #484f58;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #21262d;
 }
 
-.panel-tab {
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 6px 6px 0 0;
-  color: #8b949e;
-  cursor: pointer;
-  font-size: 0.78rem;
-  padding: 0.3rem 0.75rem;
-  transition: color 0.15s, border-color 0.15s;
-}
-.panel-tab:hover { color: #c9d1d9; }
-.panel-tab.active {
-  color: #58a6ff;
-  border-color: #30363d;
-  border-bottom-color: #0d1117;
-  background: #0d1117;
-  font-weight: 600;
-}
-
-/* ── Aba Tabelas ── */
-.tables-tab {
+/* ── Tabelas ── */
+.tables-section {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  overflow-y: auto;
-  flex: 1;
 }
 
 .tables-intro {

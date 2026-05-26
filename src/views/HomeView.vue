@@ -11,7 +11,7 @@ const lines = [
   'SQL_QUEST.EXE v1.0.0',
   'Inicializando banco de dados...',
   'Tabelas carregadas: produtos, funcionarios, fornecedores, movimentacoes',
-  'DICA: durante o jogo, clique em "Tabelas" no painel esquerdo para ver colunas e tipos.',
+  'O painel esquerdo mostra a missão e a estrutura das tabelas do banco.',
   'Bem-vindo, estagiário.',
 ]
 

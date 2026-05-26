@@ -18,9 +18,9 @@
       <div v-else-if="dangerousOperation" class="result-danger">
         <span class="danger-icon">⚠️</span>
         <div>
-          <strong>OPERAÇÃO BLOQUEADA!</strong>
-          <p>Você tentou executar um DELETE ou UPDATE sem cláusula WHERE.</p>
-          <p>Isso afetaria TODAS as linhas da tabela. A Profª Ana bloqueou a operação.</p>
+          <strong>Operação bloqueada</strong>
+          <p>Você tentou um DELETE ou UPDATE sem WHERE.</p>
+          <p>Isso afetaria todas as linhas da tabela. A Profª Ana bloqueou antes de executar.</p>
         </div>
       </div>
 

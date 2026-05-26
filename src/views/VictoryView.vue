@@ -95,8 +95,8 @@ const moreiraTex = ref('')
 const anaTyping = ref(false)
 const moreiraTyping = ref(false)
 
-const ANA_FULL = 'Você completou todos os 7 mundos! De SELECT a JOINs complexos, seus conhecimentos em SQL agora são sólidos. Você é um verdadeiro Mestre SQL — tenho muito orgulho de você!'
-const MOREIRA_FULL = 'Extraordinário! O estoque do Mercado Moreira nunca esteve tão organizado. Você salvou nossa empresa e ainda aprendeu SQL do zero. Parabéns — você está oficialmente contratado como DBA chefe!'
+const ANA_FULL = 'Você passou por tudo: SELECT, WHERE, INSERT, UPDATE, DELETE, agregações e JOINs. Isso é SQL de verdade. Fico muito orgulhosa de você!'
+const MOREIRA_FULL = 'Cara, não esperava isso de um estagiário. O estoque nunca esteve tão organizado assim. Você aprendeu SQL na prática e resolveu cada problema que eu trouxe. Tá contratado. DBA do Pirapora!'
 
 // SQL-themed particle characters
 const SQL_CHARS = 'SELECT FROM WHERE INSERT UPDATE DELETE JOIN ORDER GROUP BY HAVING * > < = ; , ( )'.split(' ')
